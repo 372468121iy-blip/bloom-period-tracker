@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fdf2f8;
+  --color-brand-100: #fce7f3;
+  --color-brand-200: #fbcfe8;
+  --color-brand-300: #f9a8d4;
+  --color-brand-400: #f472b6;
+  --color-brand-500: #ec4899;
+  --color-brand-600: #db2777;
+  --color-brand-700: #be185d;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-50);
+    color: #1f2937;
+    font-family: var(--font-sans);
+  }
+}
