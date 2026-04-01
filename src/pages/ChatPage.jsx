@@ -1,3 +1,9 @@
+import PageLayout from '../components/layout/PageLayout'
+
 export default function ChatPage() {
-  return <div className="p-4">Chat — coming soon</div>
+  return (
+    <PageLayout title="💬 AI Assistant">
+      <p className="text-gray-400 text-center mt-10">Chat coming soon...</p>
+    </PageLayout>
+  )
 }
