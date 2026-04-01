@@ -1,0 +1,64 @@
+<h2>应用整体结构设计</h2>
+<p class="subtitle">这是你的 Period Tracker 的页面架构，请确认是否符合你的期望</p>
+
+<div class="section">
+  <h3 style="color:#e8729a; margin-bottom:12px;">🗂️ 页面结构（共 5 个主要页面）</h3>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+
+    <div style="background:#fff0f5; border:2px solid #f9a8c9; border-radius:12px; padding:16px;">
+      <div style="font-size:24px; margin-bottom:6px;">🔐</div>
+      <h3 style="color:#c94f7c;">登录 / 注册页</h3>
+      <p style="font-size:13px; color:#888;">邮箱+密码注册登录<br>粉色品牌页面<br>由 Supabase Auth 处理</p>
+    </div>
+
+    <div style="background:#fff0f5; border:2px solid #f9a8c9; border-radius:12px; padding:16px;">
+      <div style="font-size:24px; margin-bottom:6px;">🗓️</div>
+      <h3 style="color:#c94f7c;">主页 — 日历视图</h3>
+      <p style="font-size:13px; color:#888;">月历，粉色高亮经期<br>排卵期/危险期标注<br>点击日期快速记录</p>
+    </div>
+
+    <div style="background:#fff0f5; border:2px solid #f9a8c9; border-radius:12px; padding:16px;">
+      <div style="font-size:24px; margin-bottom:6px;">📝</div>
+      <h3 style="color:#c94f7c;">记录页 — 今日记录</h3>
+      <p style="font-size:13px; color:#888;">经期开始/结束<br>症状选择（图标点选）<br>心情记录 + 笔记</p>
+    </div>
+
+    <div style="background:#fff0f5; border:2px solid #f9a8c9; border-radius:12px; padding:16px;">
+      <div style="font-size:24px; margin-bottom:6px;">📊</div>
+      <h3 style="color:#c94f7c;">统计页 — 数据分析</h3>
+      <p style="font-size:13px; color:#888;">平均周期长度<br>经期趋势折线图<br>症状频率分析</p>
+    </div>
+
+    <div style="background:#fff0f5; border:2px solid #f9a8c9; border-radius:12px; padding:16px; grid-column: 1 / -1;">
+      <div style="font-size:24px; margin-bottom:6px;">⚙️</div>
+      <h3 style="color:#c94f7c;">设置页</h3>
+      <p style="font-size:13px; color:#888;">个人资料 · 通知提醒开关 · 周期默认天数设置 · 退出登录</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px;">
+  <h3 style="color:#e8729a; margin-bottom:12px;">🗄️ 数据库结构（Supabase 表）</h3>
+  <div style="background:#fafafa; border:1px solid #eee; border-radius:8px; padding:14px; font-size:13px; font-family:monospace; line-height:1.8;">
+    <span style="color:#c94f7c;">users</span> — 用户信息（由 Supabase Auth 自动管理）<br>
+    <span style="color:#c94f7c;">cycles</span> — 每次经期记录（开始日期、结束日期）<br>
+    <span style="color:#c94f7c;">daily_logs</span> — 每日记录（症状、心情、笔记、日期）<br>
+    <span style="color:#c94f7c;">settings</span> — 用户设置（默认周期长度、通知偏好）
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px;">
+  <h3 style="color:#e8729a; margin-bottom:12px;">📱 导航方式</h3>
+  <div style="background:#fff0f5; border-radius:8px; padding:14px; text-align:center; font-size:13px;">
+    底部导航栏（手机端友好）：<br><br>
+    <span style="background:#f9a8c9; padding:6px 14px; border-radius:20px; margin:4px; display:inline-block;">🗓️ 日历</span>
+    <span style="background:#f9a8c9; padding:6px 14px; border-radius:20px; margin:4px; display:inline-block;">📝 记录</span>
+    <span style="background:#e8729a; color:white; padding:6px 14px; border-radius:20px; margin:4px; display:inline-block;">＋</span>
+    <span style="background:#f9a8c9; padding:6px 14px; border-radius:20px; margin:4px; display:inline-block;">📊 统计</span>
+    <span style="background:#f9a8c9; padding:6px 14px; border-radius:20px; margin:4px; display:inline-block;">⚙️ 设置</span>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px; text-align:center;">这个结构看起来符合你的期望吗？有需要增减的吗？</p>
