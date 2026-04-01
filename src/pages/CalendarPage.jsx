@@ -4,6 +4,7 @@ import MonthCalendar from '../components/calendar/MonthCalendar'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
+import { requestNotificationPermission, checkAndFireReminders } from '../utils/notifications'
 
 export default function CalendarPage() {
   const { user } = useAuth()
@@ -18,12 +19,15 @@ export default function CalendarPage() {
       const [{ data: cyclesData }, { data: logsData }, { data: profileData }] = await Promise.all([
         supabase.from('cycles').select('*').eq('user_id', user.id).order('start_date', { ascending: false }),
         supabase.from('daily_logs').select('log_date').eq('user_id', user.id),
-        supabase.from('profiles').select('default_cycle_length').eq('id', user.id).single(),
+        supabase.from('profiles').select('*').eq('id', user.id).single(),
       ])
       setCycles(cyclesData || [])
       setLogs(logsData || [])
       setProfile(profileData)
       setLoading(false)
+
+      await requestNotificationPermission()
+      checkAndFireReminders({ cycles: cyclesData || [], profile: profileData })
     }
     load()
   }, [user.id])
